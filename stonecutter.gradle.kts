@@ -1,7 +1,7 @@
 plugins {
     id("dev.kikugie.stonecutter")
-    id("net.fabricmc.fabric-loom") version "1.15-SNAPSHOT" apply false
-    id("net.neoforged.moddev") version "2.0.147" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
+    id("net.neoforged.moddev") version "2.0.150" apply false
 }
 
 apply(from = "gradle/universal.gradle")
@@ -51,6 +51,11 @@ stonecutter parameters {
         string(eval(current.version, ">=26.3")) {
             replace("InputConstants.Type.KEYSYM", "InputConstants.Type.KEYBOARD")
             replace("GLFW.GLFW_KEY", "InputConstants.KEY")
+        }
+
+        string(eval(current.version, ">=26.4")) {
+            replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+            replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
         }
     }
 }

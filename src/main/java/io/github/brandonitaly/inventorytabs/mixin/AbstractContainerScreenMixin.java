@@ -14,7 +14,9 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+//? if <26.4 {
 import net.minecraft.world.inventory.Slot;
+//?}
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -25,12 +27,14 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Set;
+
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin extends Screen {
     @Shadow private boolean isQuickCrafting;
     @Shadow private boolean doubleclick;
     @Shadow private boolean skipNextRelease;
-    @Shadow @Final private java.util.Set<net.minecraft.world.inventory.Slot> quickCraftSlots;
+    @Shadow @Final protected Set<?> quickCraftSlots;
 
     protected AbstractContainerScreenMixin(Component title) {
         super(title);
@@ -51,6 +55,12 @@ public abstract class AbstractContainerScreenMixin extends Screen {
         TabManager.checkAndScan();
     }
 
+    //? if >=26.4 {
+    /*@Inject(method = "extractContents", at = @At("TAIL"))
+    private void renderTabsAfterContents(GuiGraphicsExtractor context, CallbackInfo ci) {
+        TabManager.renderTabs(context, (AbstractContainerScreen<?>)(Object)this, context.mouseX(), context.mouseY());
+    }
+    *///?} else {
     //? if >=26.0 {
     @Inject(method = "extractContents", at = @At("TAIL"))
     //?} else {
@@ -59,6 +69,7 @@ public abstract class AbstractContainerScreenMixin extends Screen {
     private void renderTabsAfterContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         TabManager.renderTabs(context, (AbstractContainerScreen<?>)(Object)this, mouseX, mouseY);
     }
+    //?}
 
     // Redirect rendering only; clicks and server packets always see the real
     // stash slot and cursor. Vanilla still draws the stack in its foreground.
@@ -73,6 +84,7 @@ public abstract class AbstractContainerScreenMixin extends Screen {
         return CarriedItemTransfer.displayCarried(menu);
     }
 
+    //? if <26.4 {
     //? if >=26.0 {
     @Inject(method = "extractSlot", at = @At("HEAD"), cancellable = true)
     //?} else {
@@ -81,6 +93,7 @@ public abstract class AbstractContainerScreenMixin extends Screen {
     private void hideTemporaryStash(GuiGraphicsExtractor context, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
         if (CarriedItemTransfer.hideStashSlot(slot)) ci.cancel();
     }
+    //?}
 
     private void inventorytabs$resetGesture() {
         isQuickCrafting = false;

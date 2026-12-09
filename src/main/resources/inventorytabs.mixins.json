@@ -10,7 +10,8 @@
     "ScreenTransitionMixin",
     "ClientPacketListenerMixin",
     "TransferGuardMixin",
-    "RidingInventoryMixin"
+    "RidingInventoryMixin",
+    "SlotWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1

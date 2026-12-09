@@ -1,1 +1,1 @@
-- Fixed inventory tabs rendering over certain modded GUI elements.
+- Added support for 26.4.

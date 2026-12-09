@@ -5,6 +5,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.SpriteIconButton;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.WidgetTooltipHolder;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+*///?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -62,6 +67,10 @@ public class TabManager {
     private static SpriteIconButton leftPageButton;
     private static SpriteIconButton rightPageButton;
     private static ItemStack playerIcon = ItemStack.EMPTY;
+    //? if >=26.4 {
+    /*private static final WidgetTooltipHolder TAB_TOOLTIP = new WidgetTooltipHolder();
+    private static Component tabTooltipText;
+    *///?}
 
     private static final Identifier UNSELECTED_TAB = Identifier.withDefaultNamespace("container/creative_inventory/tab_top_unselected_2");
     private static final Identifier SELECTED_TAB = Identifier.withDefaultNamespace("container/creative_inventory/tab_top_selected_2");
@@ -382,14 +391,28 @@ public class TabManager {
                 if (!tab.isSelected() && !noSpace && !isOpeningTab() && !CarriedItemTransfer.busy()) context.requestCursor(CursorTypes.POINTING_HAND);
                 Component tooltip = !tab.isSelected() && noSpace
                         ? Component.translatable("inventorytabs.transfer_no_space") : tab.title();
+                //? if >=26.4 {
+                /*if (!tooltip.equals(tabTooltipText)) {
+                    TAB_TOOLTIP.set(Tooltip.create(tooltip, null));
+                    tabTooltipText = tooltip;
+                }
+                TAB_TOOLTIP.refreshTooltipForNextRenderPass(context, mouseX, mouseY, true, false,
+                        new ScreenRectangle(x, y, 26, 32));
+                *///?} else {
                 context.setTooltipForNextFrame(client.font, tooltip, mouseX, mouseY);
+                //?}
             }
         }
         if (layout.pages() > 1) {
+            //? if >=26.4 {
+            /*leftPageButton.extractRenderState(context);
+            rightPageButton.extractRenderState(context);
+            *///?} else {
             //~ if >=26.0 'render' -> 'extractRenderState' {
             leftPageButton.extractRenderState(context, mouseX, mouseY, 0.0F);//~}
             //~ if >=26.0 'render' -> 'extractRenderState' {
             rightPageButton.extractRenderState(context, mouseX, mouseY, 0.0F);//~}
+            //?}
         }
     }
 
